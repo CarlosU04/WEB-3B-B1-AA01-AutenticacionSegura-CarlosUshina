@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Acceso Denegado";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 text-center">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body p-5">
+                <i class="bi bi-shield-x text-danger" style="font-size: 4rem;"></i>
+                <h2 class="text-danger mt-3">Acceso Denegado (403)</h2>
+                <p class="lead mt-3 text-muted">
+                    No cuenta con los privilegios suficientes para acceder a este recurso.
+                </p>
+                <p class="small text-muted">
+                    Esta ruta requiere autorización especial o rol de <strong>Administrador</strong> en el servidor.
+                </p>
+                <div class="mt-4">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary me-2">Ir al Inicio</a>
+                    <a asp-controller="Account" asp-action="Profile" class="btn btn-primary">Ir a Mi Perfil</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

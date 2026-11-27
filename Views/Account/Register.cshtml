@@ -1,0 +1,76 @@
+@model AutenticacionSeguraApp.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Registro de Cliente";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-dark text-white text-center py-4 border-0 rounded-top-3">
+                    <div class="mb-2">
+                        <i class="bi bi-person-plus-fill text-warning" style="font-size: 2.2rem;"></i>
+                    </div>
+                    <h4 class="mb-1 fw-bold">Crear Cuenta Nueva</h4>
+                    <small class="text-white-50">AUTOFIX EVOL - Registro de Cliente</small>
+                </div>
+                <div class="card-body p-4 bg-white">
+                    <form asp-action="Register" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="NombreCompleto" class="form-label small fw-semibold text-secondary"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted"><i class="bi bi-person"></i></span>
+                                <input asp-for="NombreCompleto" class="form-control" placeholder="Ej. Carlos Ushiña" />
+                            </div>
+                            <span asp-validation-for="NombreCompleto" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label small fw-semibold text-secondary"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted"><i class="bi bi-envelope"></i></span>
+                                <input asp-for="Email" class="form-control" placeholder="nombre@correo.com" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label small fw-semibold text-secondary"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted"><i class="bi bi-key"></i></span>
+                                <input asp-for="Password" class="form-control" placeholder="Mínimo 6 caracteres" />
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                            <small class="text-muted d-block mt-1">Debe incluir al menos una mayúscula, un número y un símbolo.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ConfirmPassword" class="form-label small fw-semibold text-secondary"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted"><i class="bi bi-check2-circle"></i></span>
+                                <input asp-for="ConfirmPassword" class="form-control" placeholder="Repita la contraseña" />
+                            </div>
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-warning fw-bold py-2 shadow-sm">
+                                <i class="bi bi-person-check-fill me-1"></i> Registrarse como Cliente
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3 bg-light border-0 rounded-bottom-3">
+                    <span class="small text-muted">¿Ya tiene una cuenta creada? <a asp-action="Login" class="text-decoration-none fw-bold text-dark">Inicie sesión aquí</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
